@@ -26,12 +26,11 @@ export default function CartesianView({ bounds }: CartesianViewProps) {
   const selHeight = (bounds.elMax - bounds.elMin) * scaleEl;
   const selDepth = (bounds.rMax - bounds.rMin) * scaleR;
 
-  // Selected sub-region center
-  const cx = ((bounds.azMax + bounds.azMin) / 2) * scaleAz;
-  const cy = ((bounds.elMax + bounds.elMin) / 2) * scaleEl;
+  // Selected sub-region center with sliding offsets applied
+  const cx = ((bounds.azMax + bounds.azMin) / 2 + bounds.azOffset) * scaleAz;
+  const cy = ((bounds.elMax + bounds.elMin) / 2 + bounds.elOffset) * scaleEl;
   // Range is 0 to 1 normally, so mapping its center:
-  const cz = ((bounds.rMax + bounds.rMin) / 2) * scaleR - (fullDepth / 2); 
-  // Wait, let's keep Z centered at 0 for the whole volume, so Range [0,1] maps to [-fullDepth/2, fullDepth/2].
+  const cz = ((bounds.rMax + bounds.rMin) / 2 + bounds.rOffset) * scaleR - (fullDepth / 2); 
   
   return (
     <Canvas camera={{ position: [5, 4, 8], fov: 45 }}>

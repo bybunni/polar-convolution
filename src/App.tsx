@@ -9,7 +9,8 @@ function App() {
   const {
     azimuthMin, azimuthMax,
     elevationMin, elevationMax,
-    rangeMin, rangeMax
+    rangeMin, rangeMax,
+    azOffset, elOffset, rOffset
   } = useControls({
     'Azimuth (deg)': folder({
       azimuthMin: { value: -45, min: -180, max: 180, step: 1 },
@@ -22,6 +23,11 @@ function App() {
     'Range (units)': folder({
       rangeMin: { value: 0.2, min: 0, max: 1, step: 0.01 },
       rangeMax: { value: 1.0, min: 0, max: 1, step: 0.01 },
+    }),
+    'Sliding Offsets': folder({
+      azOffset: { value: 0, min: -180, max: 180, step: 1 },
+      elOffset: { value: 0, min: -90, max: 90, step: 1 },
+      rOffset: { value: 0, min: -1, max: 1, step: 0.01 },
     })
   });
 
@@ -36,7 +42,8 @@ function App() {
   const bounds = {
     azMin: validAzMin, azMax: validAzMax,
     elMin: validElMin, elMax: validElMax,
-    rMin: validRMin, rMax: validRMax
+    rMin: validRMin, rMax: validRMax,
+    azOffset, elOffset, rOffset
   };
 
   return (
