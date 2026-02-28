@@ -10,7 +10,8 @@ function App() {
     azimuthMin, azimuthMax,
     elevationMin, elevationMax,
     rangeMin, rangeMax,
-    azOffset, elOffset, rOffset
+    azOffset, elOffset, rOffset,
+    constrainToFeasible
   } = useControls({
     'Azimuth (deg)': folder({
       azimuthMin: { value: -45, min: -180, max: 180, step: 1 },
@@ -28,6 +29,9 @@ function App() {
       azOffset: { value: 0, min: -180, max: 180, step: 1 },
       elOffset: { value: 0, min: -90, max: 90, step: 1 },
       rOffset: { value: 0, min: -1, max: 1, step: 0.01 },
+    }),
+    'Constraints': folder({
+      constrainToFeasible: true
     })
   });
 
@@ -39,11 +43,32 @@ function App() {
   const validRMin = Math.min(rangeMin, rangeMax);
   const validRMax = Math.max(rangeMin, rangeMax);
 
+  let finalAzMin = validAzMin + azOffset;
+  let finalAzMax = validAzMax + azOffset;
+  let finalElMin = validElMin + elOffset;
+  let finalElMax = validElMax + elOffset;
+  let finalRMin = validRMin + rOffset;
+  let finalRMax = validRMax + rOffset;
+
+  if (constrainToFeasible) {
+    // Clamp to feasible polar space
+    finalAzMin = Math.max(-180, Math.min(180, finalAzMin));
+    finalAzMax = Math.max(-180, Math.min(180, finalAzMax));
+    finalElMin = Math.max(-90, Math.min(90, finalElMin));
+    finalElMax = Math.max(-90, Math.min(90, finalElMax));
+    finalRMin = Math.max(0, Math.min(1, finalRMin));
+    finalRMax = Math.max(0, Math.min(1, finalRMax));
+  }
+
+  // Ensure that max >= min always (if the entire block is outside the domain, it collapses to 0-width geometry)
+  finalAzMax = Math.max(finalAzMin, finalAzMax);
+  finalElMax = Math.max(finalElMin, finalElMax);
+  finalRMax = Math.max(finalRMin, finalRMax);
+
   const bounds = {
-    azMin: validAzMin, azMax: validAzMax,
-    elMin: validElMin, elMax: validElMax,
-    rMin: validRMin, rMax: validRMax,
-    azOffset, elOffset, rOffset
+    azMin: finalAzMin, azMax: finalAzMax,
+    elMin: finalElMin, elMax: finalElMax,
+    rMin: finalRMin, rMax: finalRMax
   };
 
   return (

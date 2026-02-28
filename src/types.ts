@@ -5,8 +5,4 @@ export interface ConvolutionBounds {
   elMax: number;
   rMin: number;
   rMax: number;
-  // Sliding Offsets
-  azOffset: number;
-  elOffset: number;
-  rOffset: number;
 }

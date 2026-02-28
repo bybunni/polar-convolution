@@ -27,17 +27,12 @@ export default function SphericalView({ bounds }: SphericalViewProps) {
     }
 
     return createPolarVolumeGeometry(
-      bounds.azMin + bounds.azOffset, bounds.azMax + bounds.azOffset,
-      bounds.elMin + bounds.elOffset, bounds.elMax + bounds.elOffset,
-      rMinScaled + (bounds.rOffset * MAX_RADIUS), rMaxScaled + (bounds.rOffset * MAX_RADIUS),
+      bounds.azMin, bounds.azMax,
+      bounds.elMin, bounds.elMax,
+      rMinScaled, rMaxScaled,
       32, 32
     );
-  }, [
-    bounds.azMin, bounds.azMax, 
-    bounds.elMin, bounds.elMax, 
-    rMinScaled, rMaxScaled,
-    bounds.azOffset, bounds.elOffset, bounds.rOffset
-  ]);
+  }, [bounds.azMin, bounds.azMax, bounds.elMin, bounds.elMax, rMinScaled, rMaxScaled]);
 
   return (
     <Canvas camera={{ position: [5, 4, 8], fov: 45 }}>
